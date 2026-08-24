@@ -1,4 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -183,6 +184,9 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Vercel Speed Insights */}
+      <SpeedInsights />
     </div>
   );
 }
