@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-cinzel: 'Cinzel', serif;
+    --font-outfit: 'Outfit', sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+    --font-space: 'Space Grotesk', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-jakarta);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-outfit);
+  }
+
+  .font-serif-luxury {
+    font-family: var(--font-cinzel);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-space);
+  }
+}
+
+/* Custom Luxury White & Royal Blue Glass & Glow utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 102, 255, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(0, 51, 153, 0.07);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 102, 255, 0.35);
+  box-shadow: 0 20px 40px -15px rgba(0, 102, 255, 0.2);
+}
+
+.glass-panel-blue {
+  background: linear-gradient(135deg, rgba(240, 246, 255, 0.95), rgba(255, 255, 255, 0.9));
+  border: 1px solid rgba(0, 102, 255, 0.18);
+}
+
+.glass-panel-blue:hover {
+  border-color: rgba(0, 102, 255, 0.45);
+  box-shadow: 0 20px 40px -15px rgba(0, 102, 255, 0.25);
+}
+
+.glass-panel-dark-luxury {
+  background: linear-gradient(135deg, #0A192F 0%, #031024 100%);
+  border: 1px solid rgba(0, 153, 255, 0.25);
+  box-shadow: 0 20px 50px -10px rgba(2, 22, 60, 0.5);
+}
+
+.neon-border-blue-glow {
+  position: relative;
+}
+
+.neon-border-blue-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.5), transparent);
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #0044CC 0%, #0088FF 50%, #00C8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-royal {
+  background: linear-gradient(135deg, #0A1E42 10%, #0055FF 70%, #00AAFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(180deg, #0F172A 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0066FF;
+}
+
+/* Subtle Animated Background Grid & Dot Matrix */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 102, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 255, 0.045) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(0, 102, 255, 0.12) 1px, transparent 1px);
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at 50% 15%, rgba(0, 102, 255, 0.08) 0%, transparent 60%),
+              radial-gradient(circle at 85% 75%, rgba(0, 200, 255, 0.06) 0%, transparent 50%),
+              #F8FAFC;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.04); }
+}
+
+@keyframes beamSweep {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.beam-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.beam-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: translateX(-150%) skewX(-25deg);
+  animation: beamSweep 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
