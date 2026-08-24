@@ -1,4 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -183,6 +184,9 @@ export default function App() {
           />
         </Suspense>
       )}
+      
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
